@@ -1,0 +1,80 @@
+.sticky {
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  isolation: isolate;
+  will-change: transform;
+}
+
+/* Single persistent gradient — always present, never stacks with caption opacity */
+.sticky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.6) 0%,
+    rgba(0, 0, 0, 0.1) 35%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.strip {
+  display: flex;
+  height: 100%;
+  flex-wrap: nowrap;
+}
+
+.slot {
+  flex: 1 0 0;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ── Caption overlay ─────────────────────────────────────────────────────────
+   Lives outside the strip so captions never physically move.
+   All per-image captions are stacked here and cross-fade via opacity.        */
+
+.captionLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.caption {
+  /* Each caption occupies the full panel — NO background here.
+     The gradient lives on .sticky::after so it never accumulates. */
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 3.5rem 4rem;
+  pointer-events: none;
+}
+
+/* ── Position dots ───────────────────────────────────────────────────────── */
+
+.indicators {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 20;
+}
+
+.dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  transform-origin: center;
+}

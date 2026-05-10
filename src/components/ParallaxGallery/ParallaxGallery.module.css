@@ -1,0 +1,102 @@
+.panel {
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 16px;
+  /* Subtle shadow so the gallery reads as a lifted card */
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.18),
+    0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.strip {
+  display: flex;
+  height: 100%;
+  /* gap applied via inline style on slots (so it can be a prop);
+     flex-wrap must never wrap — that would break the horizontal pan. */
+  flex-wrap: nowrap;
+  align-items: stretch;
+  /* The x MotionValue handles positioning; no left offset needed. */
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.slot {
+  flex-shrink: 0;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  /* Rounded corners on the individual slots so peeking images look polished */
+  border-radius: 12px;
+}
+
+/* Gap between slots via margin — easier than flex gap when widths are dynamic */
+.slot + .slot {
+  margin-left: 12px;
+}
+
+.caption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  /* Extra bottom padding so caption text clears the indicators + counter bar */
+  padding: 1.5rem 1.5rem 3.25rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+/* Bottom HUD: indicators on the left, counter on the right */
+.bottomBar {
+  position: absolute;
+  bottom: 1rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Pill indicators */
+.indicators {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pill {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Counter */
+.counter {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  font-family: system-ui, sans-serif;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.counterCurrent {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.counterSep {
+  opacity: 0.5;
+  margin: 0 1px;
+}
+
+.counterTotal {
+  opacity: 0.65;
+}
