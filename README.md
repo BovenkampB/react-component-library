@@ -1,5 +1,7 @@
 # React Component Library
 
+**[Live demo →](https://bovenkampb.github.io/react-component-library/)**
+
 A collection of reusable React components built with **Vite**, **React 19**, **TypeScript**, and **Framer Motion**. Currently focused on scroll-driven parallax and image presentation.
 
 ---

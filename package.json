@@ -20,7 +20,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "build:lib": "vite build"
+    "build:lib": "vite build",
+    "build:demo": "vite build --config vite.demo.config.ts"
   },
   "peerDependencies": {
     "framer-motion": ">=10.0.0",
